@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JM 书库</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="rail">
+  <div class="rail-logo" title="JM 书库"><img src="/static/logo.png" alt="JM"></div>
+  <button class="rail-btn active" data-view="library" title="书库">
+    <svg viewBox="0 0 24 24"><path d="M4 3h6v18H4zM14 3h6v18h-6z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+  </button>
+  <button class="rail-btn" data-view="discover" title="发现">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="rail-spacer"></div>
+  <button class="rail-btn" data-view="downloads" title="下载">
+    <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <span class="rail-badge hidden" id="rail-badge"></span>
+  </button>
+  <button class="rail-btn" id="btn-rescan" title="重新扫描">
+    <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-2.34-5.66M20 4v4h-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+  <button class="rail-btn" data-view="settings" title="设置">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+      <path d="M3 6.5h3.4M11.6 6.5H21"/>
+      <circle cx="9" cy="6.5" r="2.6"/>
+      <path d="M3 12h10.4M18.6 12H21"/>
+      <circle cx="16" cy="12" r="2.6"/>
+      <path d="M3 17.5h1.4M10.6 17.5H21"/>
+      <circle cx="7" cy="17.5" r="2.6"/>
+    </svg>
+  </button>
+  <button class="rail-btn" id="btn-feed" title="投喂作者">
+    <svg viewBox="0 0 24 24"><path d="M12 20.3l-1-.7C6.2 15.9 3 13.1 3 9.9A4.2 4.2 0 017.2 5.7c1.5 0 2.9.7 3.8 1.9a4.7 4.7 0 013.8-1.9A4.2 4.2 0 0119 9.9c0 3.2-3.2 6-8 9.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+  </button>
+  <button class="rail-btn" id="btn-quit" title="退出程序">
+    <svg viewBox="0 0 24 24"><path d="M12 3v9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M7.5 6.3a7.5 7.5 0 109 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+</div>
+
+<main class="main">
+  <header class="topbar">
+    <button class="topbar-back" id="btn-up" title="返回（Esc）">
+      <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <h1 id="page-title">书库</h1>
+    <div class="topbar-tools">
+      <div class="search-wrap" id="search-wrap">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <input id="search" type="text" placeholder="搜索标题…" autocomplete="off">
+      </div>
+      <select id="sort">
+        <option value="recent">最近添加</option>
+        <option value="title">标题</option>
+        <option value="chapters">章节数</option>
+      </select>
+    </div>
+  </header>
+
+  <section id="view" class="view"></section>
+</main>
+
+<div id="reader" class="reader hidden">
+  <div class="reader-bar">
+    <button class="rbtn" id="r-back" title="返回 (Esc)">←</button>
+    <div class="reader-info">
+      <span id="r-title"></span>
+      <span class="dim" id="r-chapter"></span>
+    </div>
+    <div class="reader-tools">
+      <button class="rbtn" id="r-mode" title="切换翻页/滚动 (M)">翻页</button>
+      <button class="rbtn" id="r-fit" title="切换适应方式 (F)">适应</button>
+      <span class="page-ind" id="r-page"></span>
+    </div>
+  </div>
+  <div class="reader-stage" id="r-stage">
+    <img id="r-img" alt="">
+    <div class="reader-scroll hidden" id="r-scroll"></div>
+    <div class="nav-zone left" id="r-prev"></div>
+    <div class="nav-zone right" id="r-next"></div>
+    <div class="reader-end hidden" id="r-end"></div>
+  </div>
+  <div class="reader-progress"><div id="r-bar"></div></div>
+</div>
+
+<!-- 右下角下载浮窗 -->
+<div id="dl-panel" class="dl-panel hidden">
+  <div class="dl-panel-head">
+    <span class="dl-panel-title">
+      <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      下载队列
+    </span>
+    <button class="dl-panel-close" id="dl-panel-close" title="收起">×</button>
+  </div>
+  <div class="dl-panel-body" id="job-list"></div>
+  <div class="dl-panel-foot">
+    <button class="btn ghost" id="dl-panel-clear">收起</button>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<div id="ctx-menu" class="ctx-menu hidden">
+  <button class="ctx-item" data-act="reveal">
+    <svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+    <span>打开文件位置</span>
+  </button>
+  <button class="ctx-item" data-act="copy">
+    <svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M15 5.5A2.5 2.5 0 0012.5 3H6a3 3 0 00-3 3v6.5A2.5 2.5 0 005.5 15" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+    <span>复制路径</span>
+  </button>
+  <div class="ctx-sep"></div>
+  <button class="ctx-item danger" data-act="delete">
+    <svg viewBox="0 0 24 24"><path d="M4 7h16M10 7V5h4v2M6 7l1 13h10l1-13M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>删除</span>
+  </button>
+</div>
+
+<div id="job-menu" class="ctx-menu hidden"></div>
+
+<div id="feed" class="modal hidden">
+  <div class="feed-box">
+    <div class="feed-msg">如果这个小工具帮到了你，<br>欢迎投喂作者一个 Token 续续命 (๑•̀ㅂ•́)و✧</div>
+    <div class="feed-codes">
+      <div class="feed-col">
+        <img src="/static/img/qr_wechat.png" alt="微信收款码">
+        <span>微信 (๑´ㅂ`๑)</span>
+      </div>
+      <div class="feed-col">
+        <img src="/static/img/qr_alipay.png" alt="支付宝收款码">
+        <span>支付宝 (≧▽≦)</span>
+      </div>
+    </div>
+    <button class="btn" id="feed-close">谢谢老板 (*^▽^*)</button>
+  </div>
+</div>
+
+<div id="modal" class="modal hidden">
+  <div class="modal-box">
+    <div class="modal-msg" id="modal-msg"></div>
+    <div class="modal-actions">
+      <button class="btn ghost" id="modal-cancel">取消</button>
+      <button class="btn" id="modal-ok">确定</button>
+    </div>
+  </div>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

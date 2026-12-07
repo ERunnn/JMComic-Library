@@ -1,0 +1,38 @@
+# 用户数据与内容，绝不入库
+downloads/
+*.zip
+*.cbz
+*.rar
+*.7z
+ui.json
+follow.json
+option.yml
+option.yml.bak
+
+# 可执行文件与备份
+*.exe
+*.exe.bak
+*.exe.prev
+*.exe.prev*
+
+# 构建产物
+build/
+dist/
+__pycache__/
+*.pyc
+*.pyo
+.cache/
+.workbuddy-ai/
+hft-runs/
+
+# 开发草稿与设计稿
+jm-design/
+docs/
+web/*.bak
+web/patch2.py
+jmlib/*.bak
+
+# 系统
+Thumbs.db
+desktop.ini
+.DS_Store
