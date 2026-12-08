@@ -1,6 +1,6 @@
-# JM 书库
+# JMshuku
 
-> **JM 书库 · 本地漫画书库与阅读器** —— 下下来的本子，别再翻文件夹找了。
+> **JMshuku · 本地漫画书库与阅读器** —— 下下来的本子，别再翻文件夹找了。
 
 下载、整理、阅读、追更，全在一处。盯着 `downloads/` 目录，把 `[JM<编号>]<标题>/` 结构的本子收进书库，生成封面缩略图、记住你读到第几页、按最近添加或章节数排序。离线可用，不依赖任何在线服务。
 
@@ -86,7 +86,7 @@
 
 ## 获取与运行
 
-**直接用**：双击下载的 `JMShuku.exe`（本地可以改名，比如改成 `JM书库.exe` 更好认）。首次启动会在同级目录生成 `option.yml` 和 `downloads/`。去「设置」填书库目录和代理，然后到「发现」页搜索或输 JM 号下载。
+**直接用**：双击下载的 `JMshuku.exe`。首次启动会在同级目录生成 `option.yml` 和 `downloads/`。去「设置」填书库目录和代理，然后到「发现」页搜索或输 JM 号下载。
 
 **从源码**：
 
@@ -105,7 +105,7 @@ python app.py                                     # pywebview 独立窗口
 pyinstaller JMShuku.spec --noconfirm --workpath build --distpath dist
 ```
 
-产物 `dist\JMShuku.exe`（约 37 MB）。`JMShuku.spec` 里把 `runtime_tmpdir` 指到了固定目录——PyInstaller onefile 默认解压到 `%TEMP%`，C 盘吃紧时会卡死，改这一行就能换位置。
+产物 `dist\JMshuku.exe`（约 37 MB）。`JMShuku.spec` 里把 `runtime_tmpdir` 指到了固定目录——PyInstaller onefile 默认解压到 `%TEMP%`，C 盘吃紧时会卡死，改这一行就能换位置。
 
 ### 使用流程
 

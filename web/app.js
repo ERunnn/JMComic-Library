@@ -1872,7 +1872,7 @@ $('#btn-rescan').addEventListener('click', () => {
 });
 
 $('#btn-quit').addEventListener('click', async () => {
-  if (!await askConfirm('确定退出 JM 书库吗？')) return;
+  if (!await askConfirm('确定退出 JMshuku 吗？')) return;
   try {
     await api('/api/quit', { method: 'POST' });
   } catch (_) {}

@@ -11,6 +11,8 @@ option.yml.bak
 
 # 可执行文件与备份
 *.exe
+*.apk
+*.aab
 *.exe.bak
 *.exe.prev
 *.exe.prev*

@@ -1,4 +1,4 @@
-"""JM 书库 - 本地漫画书库 + 在线阅读器。
+"""JMshuku - 本地漫画书库 + 在线阅读器。
 
 零第三方依赖，只用标准库。启动后浏览器打开 http://127.0.0.1:8765
 """
@@ -388,7 +388,7 @@ def write_option(path: str, data: dict) -> None:
             pass
     body = yaml.safe_dump(data, allow_unicode=True, sort_keys=False,
                           default_flow_style=False) if yaml else ''
-    header = ('# jmcomic 配置（JM 书库设置页生成）\n'
+    header = ('# jmcomic 配置（JMshuku 设置页生成）\n'
               '# 也可以手动修改；从设置页保存会重写本文件\n\n')
     with open(path, 'w', encoding='utf-8') as f:
         f.write(header + body)
@@ -1675,7 +1675,7 @@ def main():
         return
 
     print('=' * 52)
-    print('  JM 书库已启动')
+    print('  JMshuku 已启动')
     print(f'  地址：{url}')
     print(f'  书库：{STATE["library"]}')
     print('  点界面左下角的电源按钮可退出')

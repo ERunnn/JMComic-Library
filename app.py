@@ -1,4 +1,4 @@
-"""JM 书库 桌面版入口。
+"""JMshuku 桌面版入口。
 
 双击 exe 会开一个独立窗口（Edge WebView2 内核），不弹浏览器。
 加 --browser 参数可以退回用系统浏览器打开。
@@ -23,14 +23,14 @@ def _report(exc_text: str):
         ctypes.windll.user32.MessageBoxW(
             None,
             f'启动失败：\n\n{exc_text[-600:]}\n\n完整日志：{path}',
-            'JM 书库', 0x10,
+            'JMshuku', 0x10,
         )
     except Exception:
         pass
 
 
 def parse_args(argv):
-    ap = argparse.ArgumentParser(prog='JM书库')
+    ap = argparse.ArgumentParser(prog='JMshuku')
     ap.add_argument('--port', type=int, default=8765, help='本地服务端口')
     ap.add_argument('--library', help='书库目录，默认是 exe 同级的 downloads')
     ap.add_argument('--option', help='jmcomic 配置文件，默认是 exe 同级的 option.yml')
@@ -223,7 +223,7 @@ def main():
     cx, cy = _center_xy(WIN_W, WIN_H)
 
     window = webview.create_window(
-        'JM 书库', url,
+        'JMshuku', url,
         width=WIN_W, height=WIN_H,
         x=cx, y=cy,
         min_size=(940, 620),
@@ -246,7 +246,7 @@ def main():
             w.native.BackColor = Color.Black
         except Exception:
             pass
-        _dark_frame_worker('JM 书库')
+        _dark_frame_worker('JMshuku')
 
     webview.start(_after_start, window)
     # 窗口关掉后结束进程（服务线程是 daemon，不主动退出会残留）
